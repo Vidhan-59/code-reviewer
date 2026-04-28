@@ -171,6 +171,14 @@ async def health():
     return {"status": "ok", "version": "1.0.0"}
 
 
+@app.get("/info")
+async def info():
+    return {
+        "name": "LLM Code Review Agent",
+        "version": "1.0.0",
+        "msg": "This is the new endpoint for checking the PR comments are working perfectly or not!!"
+    }
+
 @app.get("/stats")
 async def stats():
     from app.services.embeddings import get_index_stats
