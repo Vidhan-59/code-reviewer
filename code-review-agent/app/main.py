@@ -180,3 +180,28 @@ async def stats():
         "llm_provider": os.getenv("LLM_PROVIDER"),
         "llm_model": os.getenv("LLM_MODEL"),
     }
+
+@app.post("/calculate")
+async def calculate(request:Request):
+    payload=await request.json()
+    x=payload.get("x")
+    y=payload.get("y")
+    what_to_do=payload.get("action")
+    if what_to_do=="add":
+        return JSONResponse({"result":x+y})
+    elif what_to_do=="subtract":
+        return JSONResponse({"result":x-y})
+    elif what_to_do=="multiply":
+        return JSONResponse({"result":x*y})
+    elif what_to_do=="divide":
+        return JSONResponse({"result":x/y})
+    elif what_to_do=="power":
+        return JSONResponse({"result":x**y})
+    elif what_to_do=="modulo":
+        return JSONResponse({"result":x%y})
+    elif what_to_do=="square_root":
+        return JSONResponse({"result":x**0.5})
+    elif what_to_do=="cube_root":
+        return JSONResponse({"result":x**(1/8)})
+    else:
+        return JSONResponse({"result":"Invalid action"})
